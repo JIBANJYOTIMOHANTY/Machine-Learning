@@ -1,23 +1,44 @@
+
 import torch
-from torch.utils.data import TensorDataset, DataLoader
+from torch.utils.data import TensorDataset, DataLoader, random_split
 
-def create_loader(batch_size=16):
 
-    # Generate 100 samples with 4 features each
+def create_dataloaders(batch_size=16):
+
+    # 1. Set random seed for reproducibility
+    torch.manual_seed(42)
+
+    # 2. Generate features and labels
     X = torch.randn(100, 4)
 
-    # Generate 3 class labels: 0, 1, 2
     y = torch.zeros(100, dtype=torch.long)
-
     y[X[:, 0] > 0.5] = 1
     y[X[:, 0] < -0.5] = 2
 
+    # 3. Create dataset
     dataset = TensorDataset(X, y)
-    
-    dataLoader = DataLoader(
+
+    # 4. Split dataset
+    train_size = int(0.8 * len(dataset))
+    val_size = len(dataset) - train_size
+
+    train_dataset, val_dataset = random_split(
         dataset,
-        batch_size,
+        [train_size, val_size]
+    )
+
+    # 5. Create training DataLoader
+    train_loader = DataLoader(
+        train_dataset,
+        batch_size=batch_size,
         shuffle=True
     )
 
-    return dataLoader
+    # 6. Create validation DataLoader
+    val_loader = DataLoader(
+        val_dataset,
+        batch_size=batch_size,
+        shuffle=False
+    )
+
+    return train_loader, val_loader
