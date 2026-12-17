@@ -84,5 +84,5 @@ for epoch in range(epochs):
         f"Train Loss: {train_loss:.4f} "
         f"Train Accuracy: {train_accuracy:.4f} "
         f"Val Loss: {val_loss:.4f} "
-        f"Val Accuracy: {val_accuracy:.4f }"
+        f"Val Accuracy: {val_accuracy:.4f}"
     )
